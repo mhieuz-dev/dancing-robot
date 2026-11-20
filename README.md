@@ -6,7 +6,7 @@ Firmware and choreography for the small humanoid robot our team (team 30) brough
 
 ![The robot on stage at the competition](media/dance.gif)
 
-<sub>The robot on stage, 1:37 to 1:45 of the performance: the 8-step pattern that repeats every 4.0 s.</sub>
+<sub>2:21 to 2:37 of the performance: the music builds up, the robot snaps its arms out, the drop hits and the crowd cheers.</sub>
 
 ## How the dance was rebuilt
 
