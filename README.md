@@ -4,9 +4,9 @@ Firmware and choreography for the small humanoid robot our team (team 30) brough
 
 **This is a reconstruction.** The original 2024 code was kept in personal notes and is lost. In 2026 I rebuilt the dance from the 3-minute video of our performance: the timing of every move was measured on the video, and the firmware was written again from scratch to play it back.
 
-![Video of the performance (left of each pair) next to the rebuilt choreography (right)](media/video-vs-rebuild.jpg)
+![The robot on stage at the competition](media/dance.gif)
 
-<sub>Left of each pair: the robot on stage. Right: the rebuilt choreography at the same moment, drawn by `tools/preview.py` with the same interpolation the firmware uses.</sub>
+<sub>The robot on stage, 1:37 to 1:45 of the performance: the 8-step pattern that repeats every 4.0 s.</sub>
 
 ## How the dance was rebuilt
 
@@ -16,7 +16,7 @@ Firmware and choreography for the small humanoid robot our team (team 30) brough
 | Sections | The dance splits into 18 sections (both arms forward, right-arm wave, T-pose, a repeated 8-step pattern...), each written down with its start and end time |
 | Timing | The repeated pattern from 1:37 to 2:05 has a period of exactly 4.0 s over 7 repetitions, which is 8 steps of 500 ms. The music is 128 BPM (469 ms per beat), so the original code changed pose on its own 500 ms clock rather than on the beat. The rebuild keeps the 500 ms step |
 | Angles | Each pose was estimated from the video by eye, so angles are approximate (about ±15°) |
-| Check | `tools/preview.py --compare` puts each rebuilt pose next to the video frame at the same time, as in the image above |
+| Check | `tools/preview.py --compare` puts each rebuilt pose next to the video frame at the same time |
 
 All 13 servos are driven, but only the 4 arm servos move during the dance. In the video the legs keep the standing pose and the head keeps facing forward, so the rebuild does the same instead of inventing moves that cannot be checked.
 
@@ -68,7 +68,7 @@ dancing-robot/
 ├── tools/build_choreography.py   dance.yaml -> choreography.h, with checks
 ├── tools/preview.py              front-view drawing of the dance, GIF or side by side with the video
 ├── tests/                        tests, and stub Arduino headers to run the firmware on a laptop
-└── media/                        the comparison image above
+└── media/                        a short clip of the performance
 ```
 
 Code comments are in Vietnamese. File, function and variable names are in English.
