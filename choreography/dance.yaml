@@ -1,0 +1,59 @@
+# Điệu nhảy của robot đội 30, Dancing Robot Competition 2024 (UEH).
+# Dựng lại năm 2026 từ video thi: mỗi đoạn ghi mốc giờ trong video (phút:giây) và các tư thế lặp lại.
+#
+# Góc khớp (độ), tính từ tư thế đứng thẳng, hai tay buông dọc thân:
+#   tay: [pitch, roll]  pitch: 0 = buông, 90 = đưa thẳng ra trước, 180 = giơ thẳng lên
+#                       roll:  0 = sát thân, 90 = dang ngang
+#   "right" / "left" là tay phải / trái CỦA ROBOT (trên video, tay phải robot nằm bên trái màn hình).
+# Chân và đầu giữ tư thế đứng suốt bài: trong video không thấy chân nhún hay đầu quay.
+
+step_ms: 500              # code gốc đổi tư thế mỗi 500 ms (đoạn lặp 1:37-2:05 có chu kỳ đúng 4,0 s = 8 bước)
+move_ms: 300              # thời gian servo đi từ tư thế cũ sang tư thế mới, còn lại giữ yên
+start: "0:11.0"           # giờ trong video lúc robot bắt đầu nhảy (người điều khiển vừa bấm chạy)
+end: "3:00.5"             # video dừng ở đây, robot vẫn đang nhảy nên kết thúc thật không rõ
+
+poses:
+  rest:         {right: [15, 25],  left: [15, 25]}
+  fwd_down:     {right: [50, 25],  left: [50, 25]}
+  both_fwd:     {right: [90, 10],  left: [90, 35]}
+  both_fwd_up:  {right: [105, 10], left: [105, 35]}
+  r_wave_hi:    {right: [15, 150], left: [15, 20]}
+  r_wave_lo:    {right: [15, 120], left: [15, 20]}
+  l_wave_hi:    {right: [15, 20],  left: [30, 110]}
+  l_wave_lo:    {right: [25, 25],  left: [30, 85]}
+  e_fwd:        {right: [90, 10],  left: [90, 20]}
+  e_up:         {right: [160, 10], left: [90, 20]}
+  e_fwd_low:    {right: [60, 15],  left: [70, 20]}
+  t_pose:       {right: [20, 90],  left: [20, 90]}
+  t_pose_hi:    {right: [20, 105], left: [20, 105]}
+  r_up:         {right: [150, 35], left: [20, 30]}
+  r_up_hi:      {right: [165, 30], left: [20, 30]}
+  l_point:      {right: [20, 30],  left: [80, 45]}
+  l_point_hi:   {right: [20, 30],  left: [95, 45]}
+  swing_a:      {right: [30, 25],  left: [10, 25]}
+  swing_b:      {right: [10, 25],  left: [30, 25]}
+  k_r_fwd:      {right: [90, 10],  left: [15, 25]}
+  k_r_up:       {right: [165, 10], left: [15, 25]}
+  k_l_fwd:      {right: [15, 25],  left: [80, 40]}
+  k_l_hi:       {right: [15, 25],  left: [110, 45]}
+
+# Mỗi đoạn: [từ, đến) theo giờ video, và chuỗi "tư thế: số bước" lặp lại cho tới hết đoạn.
+sections:
+  - {from: "0:11.0", to: "0:12.0", name: vào bài,             seq: [fwd_down: 2]}
+  - {from: "0:12.0", to: "0:21.0", name: hai tay trước,       seq: [both_fwd: 2, both_fwd_up: 2]}
+  - {from: "0:21.0", to: "0:27.5", name: vẫy tay phải,        seq: [r_wave_hi: 2, r_wave_lo: 2]}
+  - {from: "0:27.5", to: "0:32.5", name: vẫy tay trái,        seq: [l_wave_hi: 1, l_wave_lo: 1]}
+  - {from: "0:32.5", to: "0:39.5", name: tay phải lên xuống,  seq: [e_fwd: 3, e_up: 3, e_fwd_low: 4, e_up: 4]}
+  - {from: "0:39.5", to: "0:53.0", name: dang ngang,          seq: [t_pose: 2, t_pose_hi: 2]}
+  - {from: "0:53.0", to: "1:04.5", name: hai tay trước,       seq: [both_fwd: 2, both_fwd_up: 2]}
+  - {from: "1:04.5", to: "1:16.0", name: tay phải giơ cao,    seq: [r_up: 2, r_up_hi: 2]}
+  - {from: "1:16.0", to: "1:28.0", name: tay trái chỉ,        seq: [l_point: 2, l_point_hi: 2]}
+  - {from: "1:28.0", to: "1:37.0", name: đung đưa,            seq: [swing_a: 2, swing_b: 2]}
+  - {from: "1:37.0", to: "2:05.0", name: chuỗi 8 bước,        seq: [k_r_fwd: 1, k_r_up: 1, k_r_fwd: 1, rest: 1, k_l_fwd: 1, k_l_hi: 1, k_l_fwd: 1, rest: 1]}
+  - {from: "2:05.0", to: "2:12.5", name: tay phải giơ cao,    seq: [r_up: 2, r_up_hi: 2]}
+  - {from: "2:12.5", to: "2:21.5", name: tay trái chỉ,        seq: [l_point: 2, l_point_hi: 2]}
+  - {from: "2:21.5", to: "2:24.0", name: chuyển,              seq: [fwd_down: 5]}
+  - {from: "2:24.0", to: "2:39.5", name: dang ngang,          seq: [t_pose: 2, t_pose_hi: 2]}
+  - {from: "2:39.5", to: "2:51.0", name: hai tay trước,       seq: [both_fwd: 2, both_fwd_up: 2]}
+  - {from: "2:51.0", to: "2:56.5", name: tay phải giơ cao,    seq: [r_up: 2, r_up_hi: 2]}
+  - {from: "2:56.5", to: "3:00.5", name: tay trái chỉ,        seq: [l_point: 2, l_point_hi: 2]}

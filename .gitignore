@@ -1,0 +1,9 @@
+# Ghi chu noi bo, khong dua len git
+memory.md
+
+# Moi truong / file sinh ra
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+preview/
